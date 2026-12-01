@@ -1,5 +1,4 @@
-﻿@'
-# ðŸ–¼ï¸ ImageFilterBench â€” Comparador de Filtros CPU vs. GPU (CUDA)
+﻿# ðŸ–¼ï¸ ImageFilterBench â€” Comparador de Filtros CPU vs. GPU (CUDA)
 
 ![Demonstração do ImageFilterBench](assets/preview.png)
 
@@ -88,4 +87,5 @@ ProjetoFiltros/
 â””â”€â”€ .gitignore          # ExclusÃ£o de binÃ¡rios e diretÃ³rio build/
 
 ![Demonstração do ImageFilterBench](assets/preview.png)
+
 
