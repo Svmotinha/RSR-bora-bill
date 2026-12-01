@@ -1,64 +1,91 @@
-@'
-# 🖼️ ImageFilterBench — Comparador de Filtros CPU vs. GPU (CUDA)
+﻿@'
+# ðŸ–¼ï¸ ImageFilterBench â€” Comparador de Filtros CPU vs. GPU (CUDA)
 
-Aplicativo desktop desenvolvido em **C++17**, **Qt 6**, **OpenCV** e **NVIDIA CUDA** para processamento de imagens e vídeo em tempo real (webcam), permitindo comparar o desempenho entre diferentes estratégias de paralelismo em **CPU** e **GPU**.
+![Demonstração do ImageFilterBench](assets/preview.png)
+
+Aplicativo desktop desenvolvido em **C++17**, **Qt 6**, **OpenCV** e **NVIDIA CUDA** para processamento de imagens e vÃ­deo em tempo real (webcam), permitindo comparar o desempenho entre diferentes estratÃ©gias de paralelismo em **CPU** e **GPU**.
 
 ---
 
-## 🚀 Modos de Execução e Benchmark
+## ðŸš€ Modos de ExecuÃ§Ã£o e Benchmark
 
-O sistema mede com precisão o tempo de execução (em milissegundos) e calcula o *speedup* relativo em relação à execução sequencial:
+![Demonstração do ImageFilterBench](assets/preview.png)
 
-1. **CPU — Sequencial (`CPU_SEQUENTIAL`)**: Execução *single-thread* tradicional linha a linha.
-2. **CPU — Paralelo OpenMP (`CPU_OPENMP`)**: Paralelização automática de laços utilizando diretivas `#pragma omp parallel for`.
-3. **CPU — Multithread (`CPU_MULTITHREAD`)**: Divisão manual da imagem em blocos horizontais distribuídos entre os núcleos lógicos via `std::thread`.
-4. **GPU — CUDA (`GPU_CUDA`)**: Execução massivamente paralela em kernel CUDA (blocos 2D de `16x16` threads), medindo separadamente:
-   - **Tempo Total**: Alocação + transferência Host $\leftrightarrow$ Device + execução do kernel.
+O sistema mede com precisÃ£o o tempo de execuÃ§Ã£o (em milissegundos) e calcula o *speedup* relativo em relaÃ§Ã£o Ã  execuÃ§Ã£o sequencial:
+
+1. **CPU â€” Sequencial (`CPU_SEQUENTIAL`)**: ExecuÃ§Ã£o *single-thread* tradicional linha a linha.
+2. **CPU â€” Paralelo OpenMP (`CPU_OPENMP`)**: ParalelizaÃ§Ã£o automÃ¡tica de laÃ§os utilizando diretivas `#pragma omp parallel for`.
+3. **CPU â€” Multithread (`CPU_MULTITHREAD`)**: DivisÃ£o manual da imagem em blocos horizontais distribuÃ­dos entre os nÃºcleos lÃ³gicos via `std::thread`.
+4. **GPU â€” CUDA (`GPU_CUDA`)**: ExecuÃ§Ã£o massivamente paralela em kernel CUDA (blocos 2D de `16x16` threads), medindo separadamente:
+   - **Tempo Total**: AlocaÃ§Ã£o + transferÃªncia Host $\leftrightarrow$ Device + execuÃ§Ã£o do kernel.
    - **Tempo Puro de Kernel**: Medido via `cudaEventElapsedTime`.
 
 ---
 
-## 🎨 Filtros Disponíveis (24 Modos)
+## ðŸŽ¨ Filtros DisponÃ­veis (24 Modos)
 
-### Básicos e Ajustes de Cor
-- **Original (`NONE`)**: Exibe a imagem sem alterações.
-- **Escala de Cinza (`GRAYSCALE`)**: Conversão por luminância ponderada ($0.299R + 0.587G + 0.114B$).
-- **Negativo (`INVERT`)**: Inversão linear dos canais RGB.
-- **Sépia (`SEPIA`)**: Transformação matricial para tonalidade fotográfica envelhecida.
-- **Visão Térmica (`THERMAL`)**: Mapeamento de luminância em gradiente infravermelho.
-- **Visão Noturna (`NIGHT_VISION`)**: Amplificação fosforescente verde com ruído de sensor e vinheta circular.
+![Demonstração do ImageFilterBench](assets/preview.png)
 
-### Convoluções e Detecção de Bordas
-- **Nitidez (`SHARPEN`)**: Convolução $3 \times 3$ para realce de detalhes.
-- **Bordas Laplaciano (`LAPLACIAN`)**: Operador de derivada segunda isotrópica $3 \times 3$.
+### BÃ¡sicos e Ajustes de Cor
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+- **Original (`NONE`)**: Exibe a imagem sem alteraÃ§Ãµes.
+- **Escala de Cinza (`GRAYSCALE`)**: ConversÃ£o por luminÃ¢ncia ponderada ($0.299R + 0.587G + 0.114B$).
+- **Negativo (`INVERT`)**: InversÃ£o linear dos canais RGB.
+- **SÃ©pia (`SEPIA`)**: TransformaÃ§Ã£o matricial para tonalidade fotogrÃ¡fica envelhecida.
+- **VisÃ£o TÃ©rmica (`THERMAL`)**: Mapeamento de luminÃ¢ncia em gradiente infravermelho.
+- **VisÃ£o Noturna (`NIGHT_VISION`)**: AmplificaÃ§Ã£o fosforescente verde com ruÃ­do de sensor e vinheta circular.
+
+### ConvoluÃ§Ãµes e DetecÃ§Ã£o de Bordas
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+- **Nitidez (`SHARPEN`)**: ConvoluÃ§Ã£o $3 \times 3$ para realce de detalhes.
+- **Bordas Laplaciano (`LAPLACIAN`)**: Operador de derivada segunda isotrÃ³pica $3 \times 3$.
 - **Bordas Sobel (`SOBEL`)**: Magnitude do gradiente direcional horizontal e vertical ($G_x, G_y$).
-- **Desfoque Box (`BLUR_5X5`)**: Média simples em janela $5 \times 5$.
-- **Desfoque Gaussiano (`GAUSSIAN_9X9`)**: Convolução ponderada $9 \times 9$ (81 amostras por pixel).
-- **Mediana (`MEDIAN_5X5`)**: Filtro não-linear de ordenação ($5 \times 5$) para remoção de ruído impulsivo (*sal e pimenta*).
-- **Relevo Metálico (`EMBOSS`)**: Convolução direcional $3 \times 3$ com iluminação lateral.
+- **Desfoque Box (`BLUR_5X5`)**: MÃ©dia simples em janela $5 \times 5$.
+- **Desfoque Gaussiano (`GAUSSIAN_9X9`)**: ConvoluÃ§Ã£o ponderada $9 \times 9$ (81 amostras por pixel).
+- **Mediana (`MEDIAN_5X5`)**: Filtro nÃ£o-linear de ordenaÃ§Ã£o ($5 \times 5$) para remoÃ§Ã£o de ruÃ­do impulsivo (*sal e pimenta*).
+- **Relevo MetÃ¡lico (`EMBOSS`)**: ConvoluÃ§Ã£o direcional $3 \times 3$ com iluminaÃ§Ã£o lateral.
 
-### Artísticos, Ópticos e Distorções Espaciais
-- **Pintura a Óleo (`OIL_PAINT`)**: Filtro de Kuwahara $7 \times 7$ baseado na variância de 4 quadrantes.
-- **Efeito Cartoon (`CARTOON`)**: Posterização de cores combinada com contornos de Sobel.
-- **Desenho a Lápis (`PENCIL_SKETCH`)**: Simulação de grafite via mistura *Color Dodge*.
-- **Meio-Tom / HQ (`HALFTONE`)**: Retícula de pontos proporcionais à densidade local.
+### ArtÃ­sticos, Ã“pticos e DistorÃ§Ãµes Espaciais
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+- **Pintura a Ã“leo (`OIL_PAINT`)**: Filtro de Kuwahara $7 \times 7$ baseado na variÃ¢ncia de 4 quadrantes.
+- **Efeito Cartoon (`CARTOON`)**: PosterizaÃ§Ã£o de cores combinada com contornos de Sobel.
+- **Desenho a LÃ¡pis (`PENCIL_SKETCH`)**: SimulaÃ§Ã£o de grafite via mistura *Color Dodge*.
+- **Meio-Tom / HQ (`HALFTONE`)**: RetÃ­cula de pontos proporcionais Ã  densidade local.
 - **Pixel Art (`PIXELATE`)**: Amostragem em blocos de mosaico $12 \times 12$.
-- **Glitch RGB (`GLITCH_RGB`)**: Aberração cromática com deslocamento senoidal dos canais e *scanlines* CRT.
-- **Redemoinho (`SWIRL`)**: Distorção polar em espiral a partir do centro.
-- **Ondas de Água (`RIPPLE`)**: Distorção senoidal bidimensional.
-- **Caleidoscópio (`KALEIDOSCOPE`)**: Espelhamento simétrico em 8 setores angulares.
-- **Olho de Peixe (`FISHEYE`)**: Distorção radial de lente grande-angular.
-- **Túnel Infinito (`TUNNEL`)**: Mapeamento logarítmico-polar contínuo.
+- **Glitch RGB (`GLITCH_RGB`)**: AberraÃ§Ã£o cromÃ¡tica com deslocamento senoidal dos canais e *scanlines* CRT.
+- **Redemoinho (`SWIRL`)**: DistorÃ§Ã£o polar em espiral a partir do centro.
+- **Ondas de Ãgua (`RIPPLE`)**: DistorÃ§Ã£o senoidal bidimensional.
+- **CaleidoscÃ³pio (`KALEIDOSCOPE`)**: Espelhamento simÃ©trico em 8 setores angulares.
+- **Olho de Peixe (`FISHEYE`)**: DistorÃ§Ã£o radial de lente grande-angular.
+- **TÃºnel Infinito (`TUNNEL`)**: Mapeamento logarÃ­tmico-polar contÃ­nuo.
 
 ---
 
-## 🛠️ Estrutura do Projeto
+## ðŸ› ï¸ Estrutura do Projeto
+
+![Demonstração do ImageFilterBench](assets/preview.png)
 
 ```text
 ProjetoFiltros/
-├── CMakeLists.txt      # Configuração de build (CMake, CUDA, OpenCV, Qt6, OpenMP)
-├── filters.h           # Definições de enums (FilterType, ProcessMode) e métricas
-├── filters_cpu.cpp     # Implementações Sequencial, OpenMP e std::thread
-├── filters_cuda.cu     # Kernels CUDA (__global__) e gerenciamento de memória GPU
-├── main.cpp            # Interface gráfica Qt6, captura de webcam e benchmark
-└── .gitignore          # Exclusão de binários e diretório build/
+â”œâ”€â”€ CMakeLists.txt      # ConfiguraÃ§Ã£o de build (CMake, CUDA, OpenCV, Qt6, OpenMP)
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+â”œâ”€â”€ filters.h           # DefiniÃ§Ãµes de enums (FilterType, ProcessMode) e mÃ©tricas
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+â”œâ”€â”€ filters_cpu.cpp     # ImplementaÃ§Ãµes Sequencial, OpenMP e std::thread
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+â”œâ”€â”€ filters_cuda.cu     # Kernels CUDA (__global__) e gerenciamento de memÃ³ria GPU
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+â”œâ”€â”€ main.cpp            # Interface grÃ¡fica Qt6, captura de webcam e benchmark
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+â””â”€â”€ .gitignore          # ExclusÃ£o de binÃ¡rios e diretÃ³rio build/
+
+![Demonstração do ImageFilterBench](assets/preview.png)
+
