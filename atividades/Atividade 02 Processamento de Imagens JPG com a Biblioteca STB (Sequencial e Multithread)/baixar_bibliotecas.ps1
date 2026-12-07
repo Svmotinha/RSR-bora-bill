@@ -1,0 +1,5 @@
+$ErrorActionPreference = "Stop"
+Write-Host "Baixando as bibliotecas STB..."
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/nothings/stb/master/stb_image.h" -OutFile "stb_image.h"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h" -OutFile "stb_image_write.h"
+Write-Host "Bibliotecas instaladas com sucesso."

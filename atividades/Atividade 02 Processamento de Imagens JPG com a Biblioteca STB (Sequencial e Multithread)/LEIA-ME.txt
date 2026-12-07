@@ -1,0 +1,46 @@
+PROJETO DE FILTROS DE IMAGEM — C++ / MULTITHREADING
+
+CONTEÚDO
+- main.cpp: filtros verde e negativo em modo sequencial e multithread.
+- imagem.jpg: imagem de exemplo incluída.
+- .vscode/: tarefas de compilação e configuração do IntelliSense.
+- baixar_bibliotecas.ps1: baixa os dois cabeçalhos STB necessários.
+
+IMPORTANTE — PRIMEIRA CONFIGURAÇÃO
+Por limitação de acesso à internet durante a montagem deste ZIP, os arquivos stb_image.h
+e stb_image_write.h não foram incorporados. O ZIP inclui um script para baixá-los.
+É necessário ter internet apenas nesta primeira etapa.
+
+1. Abra a pasta extraída no VS Code.
+2. No Explorador de Arquivos do VS Code, clique com o botão direito em
+   baixar_bibliotecas.ps1 e escolha "Run PowerShell" ou execute no terminal:
+       powershell -ExecutionPolicy Bypass -File .\baixar_bibliotecas.ps1
+3. Confirme que stb_image.h e stb_image_write.h apareceram na pasta principal.
+4. Pressione Ctrl+Shift+B para compilar.
+5. Execute no terminal integrado:
+       .\filtros.exe
+   ou use Terminal > Run Task > Executar projeto.
+
+REQUISITOS
+- Visual Studio Code e extensão C/C++ da Microsoft.
+- MSYS2 com ambiente UCRT64 e G++.
+- Caminho padrão do compilador configurado: C:/msys64/ucrt64/bin/g++.exe
+
+Se o G++ ainda não estiver instalado, abra o terminal MSYS2 UCRT64 e execute:
+    pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+
+COMPILAÇÃO MANUAL (terminal UCRT64)
+    g++ -std=c++17 -O2 -Wall -Wextra -pthread main.cpp -o filtros.exe
+    ./filtros.exe
+
+IMAGEM DE ENTRADA
+O programa procura imagem.jpg no diretório de trabalho. O ZIP já inclui uma imagem
+de exemplo. Você pode substituí-la por outra imagem JPG mantendo o mesmo nome.
+
+SAÍDAS GERADAS
+- saida_verde_seq.jpg
+- saida_verde_mt.png
+- saida_invertida_seq.jpg
+- saida_invertida_mt.png
+
+A medição de tempo considera somente o processamento do filtro, não a gravação dos arquivos.
